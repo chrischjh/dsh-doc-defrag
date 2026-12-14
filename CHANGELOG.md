@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.2.5 — 2026-12-15
+
+**修复 DSH 0.3 升级后技能丢失**
+- 根因：`ctx.get('skills')` 在 row 重新 apply 时可能为 undefined（0.3.0-rc.2 上实测，静默跳过注册）
+- 修法：声明硬依赖 `export const inject = ['skills']`，改用 `ctx.skills`；服务缺失时抛错而不是静默返回
+- `engines.dsh` 不变（`>=0.2.0-rc.2 <0.3.0 || >=0.3.0-rc.1 <0.4.0`，已覆盖 0.3.0-rc.2）
 ## 0.2.4 — 2026-12-12
 
 （0.2.3 的同一改动重新发布；0.2.3 在 npm 侧被 staged publish 卡住，见 0.2.3 条目）

@@ -21,9 +21,17 @@ const skillDir = join(here, 'skills', SKILL_NAME)
 
 export const name = 'doc-defrag'
 
+// Hard dependency, not `ctx.get('skills')`: the optional lookup can be
+// undefined when this row is re-applied before the skills service is up
+// (seen on DSH 0.3.0-rc.2, which silently lost the skill). Declaring the
+// inject makes the framework defer apply until the service exists.
+export const inject = ['skills']
+
 export function apply(ctx) {
-  const skills = ctx.get('skills')
-  if (skills === undefined) return
+  const skills = ctx.skills
+  if (skills === undefined) {
+    throw new Error('doc-defrag: the skills service is unavailable; cannot register the skill')
+  }
 
   const content = readFileSync(join(skillDir, 'SKILL.md'), 'utf8')
 
@@ -33,7 +41,6 @@ export function apply(ctx) {
         name: SKILL_NAME,
         description: SKILL_DESCRIPTION,
         content,
-        // SkillSummary fields the registry validates; `source` must be a string.
         source: 'bundled',
         provider: 'dsh-doc-defrag',
         resourceBase: { kind: 'directory', path: skillDir },
