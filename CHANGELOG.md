@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.2.6 — 2026-12-15
+
+**改用 skill provider 注册（DSH 0.3 的现行形态）**
+- 0.3.0-rc.2 上 `skills.register({content})` 的条目会出现在目录里但正文取不到（`unknown or no longer available`）
+- 改为 `skills.registerProvider(() => ({ name, list, get }))`，条目带 `locator`，`get()` 现读 SKILL.md —— 与 DSH 自带技能的形态一致
+- 另：0.2.5 起改为硬依赖 `inject = ['skills']`，避免 re-apply 时静默丢失技能
 ## 0.2.5 — 2026-12-15
 
 **修复 DSH 0.3 升级后技能丢失**
